@@ -109,3 +109,33 @@ Goal: Predict `customer_tier_3class` (Low / Medium / High) using the same 7 feat
 **Result:** Best K = 7 with 63.2% accuracy. K=3 was too noisy (only 3 neighbours), K=7 was smoother.
 
 Confusion Matrix for Best K = 7:
+- Low: 21 correct out of 24, 3 guessed as Medium
+- Medium: 2 correct out of 7, 5 guessed as Low
+- High: 1 correct out of 7, 6 guessed as Low
+
+Classification Report for K=7:
+- Low: Precision 0.66, Recall 0.88, Support 24
+- Medium: Precision 0.40, Recall 0.29, Support 7
+- High: Precision 1.00, Recall 0.14, Support 7
+
+**What this means:**
+- **Easiest tier = Low:** Recall 0.88, 21/24 correct. There are many Low customers, so KNN finds lots of Low neighbours.
+- **Hardest tier = High:** Recall 0.14, only 1/7 correct. Even though Precision is 1.00 (the 1 time it predicted High, it was right), it almost never predicts High — it guesses Low instead.
+- **Medium improved with K=7:** Recall went from 0.14 (K=5) to 0.29 (K=7) — 2/7 correct instead of 1/7.
+
+---
+
+## What I Learned
+- Regression vs Classification: Revenue is a number (MAE), Will-Buy / Tier are labels (Accuracy).
+- Random Forest beats a single Tree because it averages many trees and overfits less.
+- K-Means and KNN need scaling, because they use distance. Tree / Forest don't need scaling.
+- KNN: bigger K is smoother but can be too smooth. K=7 was best here.
+- Feature importance changes with the question: Basket matters for Revenue, Income matters for Will-Buy.
+- Imbalanced data is hard: Low tier had 24 examples, Medium / High only 7 each, so the model learned Low best.
+- Order matters: Always run Imports → Load → Split → Model, top to bottom. Skipping a cell causes `NameError`.
+
+## How to Run
+1. Open the notebook in Google Colab
+2. Upload `retail_revenue_project.csv`
+3. Click `Runtime > Run All`
+4. Run cells top to bottom: Imports → Load → EDA → Revenue → Part 1 → Part 2 → Part 3
